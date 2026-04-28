@@ -1,5 +1,5 @@
 import { BookOpen, LayoutTemplate, Database, Server, Rocket, Play, Settings, Menu, HelpCircle, ChevronRight, Download, LinkIcon, BarChart3, Info, Monitor, Terminal, Layers } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,12 +19,12 @@ const NAV_ITEMS = [
 
 const CONTENT_DATA = {
   'estructura-proyecto': {
-    title: 'Estructurando una Página de Explicación',
-    description: 'Si vas a presentar un proyecto técnico (como un gestor experto con IA o un dashboard industrial), una buena página debe responder rápidamente: ¿Qué problema resuelve?, ¿Cómo funciona?, ¿Qué valor genera? y ¿Qué límites tiene?',
+    title: 'Estructurando tu Proyecto',
+    description: '¡Hola! Cuando vas a presentar tu proyecto académico o de grado, una buena documentación debe responder rápidamente a tus evaluadores: ¿Qué problema resuelves?, ¿Cómo funciona tu solución?, ¿Qué valor aporta? y ¿Qué límites tiene?',
     theory: [
       {
-        subtitle: "La anatomía de la confianza en ingeniería",
-        text: "En el ámbito académico y profesional, el código es solo una parte de la solución. La confianza se construye a través de la documentación clara. Una página de explicación efectiva actúa como un puente entre la complejidad técnica y el valor de negocio. Debes ser capaz de explicar por qué elegiste un stack específico y cómo mitigas los sesgos de la IA.",
+        subtitle: "La importancia de la documentación en tu carrera",
+        text: "Durante tu formación y futura vida profesional, recuerda que el código es solo una parte de la solución. La confianza de tus profesores o futuros clientes se construye a través de una documentación clara. Tu página de explicación actúa como el puente entre la teoría compleja y la aplicación práctica. Debes estar listo para justificar por qué elegiste ciertas tecnologías y cómo controlas los riesgos de la IA.",
         diagram: (
           <div className="mt-5 p-4 border border-border bg-[#050505] rounded-xl relative overflow-hidden group">
             <div className="absolute inset-0 bg-grid-white/[0.02] bg-[length:16px_16px]"></div>
@@ -48,12 +48,12 @@ const CONTENT_DATA = {
         )
       },
       {
-         subtitle: "Secciones Maestras Sugeridas",
-         text: "• El Problema (The Pain): Describe el escenario actual sin tu herramienta. Usa datos: 'El proceso toma 40 horas mensuales'.\n• La Propuesta: ¿Qué hace tu sistema de manera única?\n• Arquitectura de Sistemas: Diagrama de componentes desde el cliente hasta el LLM.\n• Gestión de Riesgos: ¿Qué pasa si la IA alucina? Define tus salvaguardas."
+         subtitle: "Secciones Maestras Sugeridas para tu Documento",
+         text: "• El Problema (The Pain): Describe qué duele hoy sin tu proyecto. Usa datos: 'El proceso actual toma 40 horas'.\n• La Propuesta: ¿Qué hace tu sistema de manera única e innovadora?\n• Arquitectura de Sistemas: Diagrama los componentes, desde la interfaz de usuario hasta la base de datos o LLM.\n• Gestión de Riesgos: Si la IA se equivoca, ¿cómo lo previenes? Define tus mecanismos de seguridad."
       },
       {
-         subtitle: "Niveles de Lectura",
-         text: "Diseña para tres tipos de lectores:\n1. El Ejecutivo: Solo lee el Hero y los 3 KPIs principales.\n2. El Usuario: Busca el manual de 'Cómo interactuar con el chat'.\n3. El Desarrollador: Busca el esquema de la base de datos y los prompts."
+         subtitle: "Niveles de Lectura para tus Evaluadores",
+         text: "Diseña pensando en quién revisará tu proyecto:\n1. El Jurado o Profesor: Generalmente leerán tu introducción y los resultados clave.\n2. El Usuario de Prueba: Buscará un manual rápido de 'Cómo usar la aplicación'.\n3. El Desarrollador o Asesor Técnico: Se enfocará en tus diagramas, estructura de datos y eficiencia del código."
       }
     ],
     cards: [
@@ -84,19 +84,19 @@ const CONTENT_DATA = {
   },
   'principios-ui': {
     title: 'Principios Base de UI/UX Técnica',
-    description: 'Interfaces consistentes y claras para herramientas de ingeniería. El frontend no solo debe verse bonito, debe comunicar el estado real del sistema y reducir la fricción visual.',
+    description: 'Aprende a crear interfaces consistentes y claras para tus herramientas de ingeniería. Tu frontend no solo debe verse bonito, debe comunicarle al usuario el estado real de tu sistema y reducir cualquier confusión.',
     theory: [
       {
         subtitle: "1. Claridad General vs Aglomeración de Datos",
-        text: "En dashboards de ingeniería, el impulso natural es mostrar cada métrica disponible. Sin embargo, la sobrecarga cognitiva reduce la efectividad. Aplica la 'Ley de Miller': el cerebro humano promedio puede mantener alrededor de 7 elementos en su memoria de corto plazo. Agrupa datos por contexto y usa jerarquías visuales claras."
+        text: "En tus dashboards, tu impulso natural será mostrar todas las variables posibles. Sin embargo, la sobrecarga cognitiva confundirá a tus usuarios. Aplica la 'Ley de Miller': agrupa los datos por contexto y usa jerarquías visuales claras para que no se saturen."
       },
       {
         subtitle: "2. Consistencia Semántica y Tonal",
-        text: "Los colores deben significar lo mismo en toda la aplicación. Si el verde significa 'Exitoso' en una tabla, no lo uses para un botón de 'Configuración'. Del mismo modo, la jerarquía tipográfica debe guiar al ojo: Títulos (24px+), Subtítulos (18px), Cuerpo (14-16px) y Metadatos (12px)."
+        text: "Asegúrate de que los colores en tu app signifiquen lo mismo siempre. Si usas el verde para un éxito, no lo uses para un botón de 'Configuración'. Utiliza una estructura tipográfica clara: Títulos grandes para secciones, y texto más pequeño o de otro color para los metadatos."
       },
       {
-        subtitle: "3. Trazabilidad y 'State Mapping'",
-        text: "Especialmente con IA, el usuario debe saber CUÁNDO algo está cargando. Implementa estados de carga (skeletons), estados vacíos (empty states) y estados de error con rutas de recuperación claras. Nunca dejes una pantalla estática sin respuesta después de un click.",
+        subtitle: "3. Trazabilidad y Mapas de Estado",
+        text: "Especialmente cuando integres respuestas de IA, tu usuario debe saber CUÁNDO tu app está pensando. Te recomiendo programar siempre estados de carga (skeletons), estados vacíos (empty states) y estados de error con rutas para recuperarse. ¡Nunca dejes la pantalla congelada!",
         diagram: (
           <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
              <div className="p-4 border border-border rounded-xl bg-card flex flex-col items-center gap-3 shadow-sm">
@@ -128,8 +128,8 @@ const CONTENT_DATA = {
         )
       },
       {
-        subtitle: "4. Diferenciación de Origen",
-        text: "En sistemas híbridos, es vital marcar qué datos son 'Reales/Sensores' (Verde/Azul) y qué datos son 'Inferencia/IA' (Violeta/Oro). Esto previene que el usuario tome decisiones críticas basadas en una predicción como si fuera un hecho histórico."
+        subtitle: "4. Diferenciación de Origen de Datos",
+        text: "Si tu proyecto mezcla datos reales con predicciones, es vital marcar qué datos vienen de 'Sensores/BD' y cuáles son 'Estimaciones de la IA'. Usa distintivos visuales (como un ícono ✨) para evitar que tu evaluador tome una sugerencia como si fuera un hecho."
       }
     ],
     cards: [
@@ -153,12 +153,12 @@ const CONTENT_DATA = {
     )
   },
   'pantallas-clave': {
-    title: 'Diseño de Pantallas y Flujos Iterativos',
-    description: 'Metodología para construir interfaces sólidas mediante iteraciones rápidas, diagramado de pantallas y flujos de trabajo con asistentes de IA.',
+    title: 'Diseño de Pantallas',
+    description: 'Aprende nuestra metodología para construir las interfaces de tus proyectos. No comiences a programar sin antes tener un mapa claro de tus pantallas.',
     theory: [
       {
-        subtitle: "1. Diagramación y Arquitectura de Pantallas",
-        text: "Antes de abrir un editor, diagrama el mapa del sitio (sitemap) y el flujo del usuario (user flow). Un diagrama de flujo te permite visualizar cómo navega el usuario entre vistas:\n• [Login] → [Dashboard General] → [Visor de Detalle] → [Módulo de Acción].\nDibuja esquemas de cajas (Wireframes) para validar jerarquías de contenido sin preocuparte por los colores.",
+        subtitle: "1. Diagramación y Arquitectura",
+        text: "Antes de abrir el editor de código, toma una hoja de papel y diagrama cómo conectas todas las vistas (sitemap) y los pasos que da tu usuario (user flow). Un ejemplo clásico es: [Login] → [Dashboard] → [Vista de Detalle] → [Formulario o IA].",
         diagram: (
           <div className="mt-5 p-5 border border-border bg-[#050505] rounded-xl overflow-x-auto shadow-inner">
             <div className="flex min-w-max items-center gap-3 text-xs font-mono">
@@ -181,16 +181,16 @@ const CONTENT_DATA = {
         )
       },
       {
-        subtitle: "2. Flujo de Trabajo Iterativo (El Ciclo de Diseño)",
-        text: "El diseño moderno con IA no es lineal, es un ciclo continuo:\n1) Prototipado Rápido: De un wireframe en papel a un prompt descriptivo.\n2) Modelado Visual: La IA genera la estructura inicial.\n3) Evaluación: Revisa UX, consistencia y trazabilidad. ¿Es intuitivo?\n4) Refinamiento: Usa iteraciones para refinar (ej. 'Agrupa estos filtros', 'Añade tooltips')."
+        subtitle: "2. Tu Flujo de Trabajo Iterativo",
+        text: "Cuando construyes con IA, no esperes que todo salga perfecto al principio. Tu ciclo debe ser:\n1) Prototipado rápido: Lleva tu esquema en papel a un prompt.\n2) Modelado Visual: Deja que la IA haga la versión 1.\n3) Evaluación: Prueba haciendo clics, ¿es intuitivo?\n4) Refinamiento: Usa prompts específicos para arreglar la UX."
       },
       {
-        subtitle: "3. Pantallas Técnicas Fundamentales",
-        text: "Estandariza vistas de acuerdo a su propósito:\n• Dashboard (Nivel de Agregación): 3-5 KPIs, gráficos de tendencia, visión global.\n• Listado/Exploración (Nivel de Inventario): Data grids o tablas con búsqueda y filtros.\n• Visor de Detalle (Nivel de Enfoque): Información minuciosa de una sola entidad."
+        subtitle: "3. Pantallas Técnicas que Vas a Necesitar",
+        text: "Casi todos sus proyectos van a requerir estas tres vistas base:\n• El Dashboard (Visión general): Muéstrale a tu jurado 3-5 KPIs clave de tu solución.\n• Exploración (Listados): Tu base de datos mostrada en tablas con filtros efectivos.\n• Visor de Detalles: La vista donde presentas la predicción o resultado de la IA para un único caso."
       },
       {
-        subtitle: "4. Estrategias por Ecosistema de IA",
-        text: "Cada plataforma de IA tiene su metodología óptima para escalar el UI:\n• Claude: Usa 'Claude Artifacts' para prototipar visualmente piezas, e intégralas al backend usando 'Claude Code' como agente de terminal.\n• AI Studio (Google): Aprovecha herramientas como 'Antigravity' para modelado de lógica compleja con prompts y ajustes iterativos profundos.\n• OpenAI Canvas: Excelente para la edición colaborativa o fragmentar y afinar componentes de forma puntual mediante chat.",
+        subtitle: "4. Aprovecha los Asistentes de IA",
+        text: "Saber usar las herramientas acelerará tu proyecto de grado:\n• Claude: Pide maquetas en 'Claude Artifacts' y luego únelas a tu sistema con terminal (Claude Code).\n• Google AI Studio: Usa Antigravity para modelar lógicas pesadas y componentes web complejos dando instrucciones directas.\n• OpenAI Canvas: Úsalo cuando necesites refinar pequeños componentes de tu código.",
         diagram: (
           <div className="mt-5 grid grid-cols-1 gap-3">
              {/* Ecosistema Claude */}
@@ -300,15 +300,15 @@ const CONTENT_DATA = {
   },
   'arquitectura': {
     title: 'Conexión y Arquitectura de Datos',
-    description: 'El flujo de la verdad. El frontend presenta, el Backend decide reglas, la BD almacena y la IA asiste al entendimiento o estimación de manera controlada.',
+    description: 'El flujo de la verdad. Tu frontend debe ser solo la presentación, el backend dicta las reglas y la base de datos almacena. La IA solo asiste.',
     theory: [
       {
         subtitle: "Single Source of Truth (SSOT)",
-        text: "En arquitectura de software, la interfaz nunca debe inventar datos. Su única responsabilidad es ser el espejo del estado del servidor. El Backend orquestador (e.g. Node/Express con Vite) debe centralizar las reglas de negocio, permitiendo que el Frontend sea liviano y fácil de testear."
+        text: "Regla de oro de ingeniería: tu interfaz (Frontend) nunca debe inventar datos ni hacer cálculos críticos. Su única responsabilidad es ser el espejo de tu servidor. Centraliza todas las reglas de negocio en tu Backend."
       },
       {
         subtitle: "Pipelines ETL y Calidad de Datos",
-        text: "Antes de que un dato llegue a la pantalla, debe ser procesado. El proceso ETL (Extract, Transform, Load) asegura que si una base de datos externa envía un nulo o un valor 'outlier' (fuera de rango), el sistema lo atrape, lo marque y lo normalice antes de confundir al usuario.",
+        text: "Antes de que un dato llegue a tu pantalla, límpialo. En tus proyectos verás el término ETL (Extract, Transform, Load). Esto significa que si un sensor o usuario envía un dato erróneo (un valor nulo o gigante), tu sistema debe atraparlo y normalizarlo para que tu aplicación no falle.",
         diagram: (
           <div className="mt-5 p-5 border border-border bg-[#050505] rounded-xl flex flex-col md:flex-row gap-4 justify-between items-center overflow-x-auto shadow-inner relative">
              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,163,224,0.05)_0,transparent_100%)] pointer-events-none"></div>
@@ -352,11 +352,11 @@ const CONTENT_DATA = {
       },
       {
         subtitle: "Contratos de API (REST/GraphQL)",
-        text: "Define interfaces estrictas. Por cada funcionalidad, el Frontend debe conocer: \n• Endpoint: La dirección del recurso.\n• Request: Qué parámetros enviar.\n• Response: La estructura exacta del JSON.\n• Error: Qué código (404, 500) y qué mensaje mostrar."
+        text: "Define cómo se van a comunicar las partes de tu sistema. Para cada funcionalidad, tu frontend debe saber:\n• El Endpoint: ¿A qué URL llamo?\n• El Request: ¿Qué datos debo mandar (ej. ID de usuario)?\n• El Response: ¿Qué estructura me va a devolver (JSON)?\n• El Error: ¿Qué pasa si falla (404, 500)?"
       },
       {
         subtitle: "Latencia y Feedback Visual",
-        text: "Las consultas pesadas a IA o bases de datos grandes toman tiempo. Utiliza estrategias de 'Optimistic Updates' (asumir éxito) o 'Throttling/Debouncing' en búsquedas para que la aplicación se sienta instantánea aunque el servidor esté trabajando."
+        text: "En tus tesis o proyectos reales, las consultas a bases de datos toman tiempo. Intenta usar estrategias como 'Optimistic Updates' (actuar como si todo hubiera funcionado) mientras el servidor responde, así tu proyecto se siente instantáneo y moderno."
       }
     ],
     cards: [
@@ -381,16 +381,16 @@ const CONTENT_DATA = {
     )
   },
   'prompts': {
-    title: 'Modelado y Evaluación con Prompts',
-    description: 'Colección metodológica de instrucciones para obtener evaluaciones objetivas sobre el stack tecnológico y mitigación activa de riesgos.',
+    title: 'Modelado y Prompts para Estudiantes',
+    description: 'Colección de instrucciones para que saques el mayor provecho de la IA en tus proyectos y consigas evaluaciones objetivas.',
     theory: [
       {
         subtitle: "Ingeniería de Prompts para Arquitectos",
-        text: "No limites la IA a generar código. Úsala como un consultor técnico. Al proporcionarle el contexto de tu industria y tus restricciones técnicas, puedes pedirle que identifique riesgos de seguridad o ineficiencias en tu diseño de base de datos antes de escribir una sola línea."
+        text: "No limites la IA a generar solo interfaz de código. Úsala como tu asesor de tesis. Dale el contexto completo de tu proyecto y pídele que identifique riesgos de seguridad o que evalúe si tu modelo de datos es escalable antes de que comiences a programar."
       },
       {
         subtitle: "Razonamiento en Cadena (Chain of Thought)",
-        text: "Para tareas complejas como 'Diseña un sistema de alertas industriales', instruye a la IA a desglosar su pensamiento. Pide primero un análisis de riesgos, luego una lista de sensores necesarios y finalmente el código del componente. El 'paso a paso' reduce drásticamente las alucinaciones del modelo.",
+        text: "Para tareas difíciles de tu proyecto, pídele a la IA que piense 'paso a paso'. Primero que te haga un análisis de riesgos, luego la estructura y por último el código. Este paso a paso evitará que la IA alucine y te dé datos falsos o código que no funciona.",
         diagram: (
           <div className="mt-5 p-5 border border-border bg-[#050505] rounded-xl relative overflow-hidden">
              <div className="absolute right-0 top-0 w-64 h-64 bg-accent-foreground/5 rounded-full blur-[50px] pointer-events-none"></div>
@@ -434,13 +434,13 @@ const CONTENT_DATA = {
         )
       },
       {
-        subtitle: "Evaluación y Guardrails",
-        text: "Ningún resultado de IA debe ir directo a producción sin ser filtrado. Implementa 'lógica de barreras' (Guardrails): reglas programáticas que validen si la respuesta de la IA tiene sentido matemático o estructural. Si una métrica de rendimiento está fuera de bounds lógicos, la interfaz debe notificar un error de sensor/IA."
+        subtitle: "Evaluaciones y Barreras (Guardrails)",
+        text: "Ningún resultado de IA debería presentarse al usuario final como verdad absoluta sin pasar por filtros. Implementa 'guardrails' o barreras: es decir, código condicional (`if/else`) que valide si lo que respondió la IA es matemáticamente posible antes de imprimirlo en pantalla."
       }
     ],
     cards: [
-      { id: 1, title: 'Contexto Abundante', desc: 'Los LMs devuelven mediocridad a instrucciones cortas. Establece siempre el Rol, Tarea y Restricciones.' },
-      { id: 2, title: 'IA como Red Team', desc: 'Pide al LLM que ataque o critique ferozmente tu arquitectura sugerida en busca de vulnerabilidades lógicas.' }
+      { id: 1, title: 'Contexto Abundante', desc: 'No le des instrucciones genéricas. Siempre recuérdale su Rol, cuál es la Tarea exacta y qué NO debe hacer (Restricciones).' },
+      { id: 2, title: 'La IA como tu Profesor (Red Team)', desc: 'Un gran truco: pídele a la IA que critique duramente la arquitectura que acabas de proponer, buscando todos sus puntos débiles.' }
     ],
     resources: [
       { title: "Prompt Engineering Guide", desc: "Recopilación de métodos de OpenAI y Anthropic." },
@@ -464,21 +464,103 @@ const CONTENT_DATA = {
 export default function App() {
   const [activeTab, setActiveTab] = useState('teoria');
   const [activeNav, setActiveNav] = useState('estructura-proyecto');
+  const [showSplash, setShowSplash] = useState(true);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setShowSplash(false), 2000);
+    return () => clearTimeout(t);
+  }, []);
 
   const currentContent = CONTENT_DATA[activeNav as keyof typeof CONTENT_DATA];
+
+  if (showSplash) {
+    return (
+      <div className="fixed inset-0 z-50 flex bg-background items-center justify-center overflow-hidden">
+        {/* Glowing Aura */}
+        <motion.div
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ 
+            scale: [0, 1.5, 1, 50],
+             opacity: [0, 1, 1, 0]
+          }}
+          transition={{ 
+            duration: 2,
+            times: [0, 0.3, 0.7, 1],
+            ease: "easeInOut"
+          }}
+          className="absolute w-32 h-32 rounded-full bg-primary/20 shadow-[0_0_100px_60px_rgba(0,163,224,0.6)]"
+        />
+        {/* Black Hole Core */}
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ 
+            scale: [0, 1, 0.8, 0]
+          }}
+          transition={{ 
+            duration: 1.8,
+            times: [0, 0.3, 0.7, 1],
+            ease: "easeInOut"
+          }}
+          className="absolute w-24 h-24 rounded-full bg-black z-10 shadow-[inset_0_0_20px_rgba(0,0,0,1)]"
+        />
+         {/* Accretion Disk / Event Horizon Ring */}
+        <motion.div
+           initial={{ scale: 0, opacity: 0, rotateX: 70, rotateZ: 0 }}
+           animate={{ 
+             scale: [0, 1.2, 0.6, 20],
+             opacity: [0, 1, 1, 0],
+             rotateZ: [0, 180, 540, 1080]
+           }}
+           transition={{ 
+            duration: 2,
+            times: [0, 0.3, 0.7, 1],
+            ease: "easeIn"
+          }}
+          className="absolute w-48 h-48 rounded-full border-t-4 border-l-2 border-primary/80 z-20"
+        />
+        
+        {/* Typographical Flash */}
+        <motion.h1
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: [0, 1, 0], scale: [0.8, 1, 1.5] }}
+          transition={{
+            duration: 2,
+            times: [0, 0.4, 0.8],
+            ease: "easeInOut"
+          }}
+          className="absolute z-30 text-3xl font-bold font-mono tracking-widest text-[#e3e3e3] drop-shadow-lg text-centermix-blend-overlay"
+        >
+          IA<span className="text-primary">STUDIO</span>
+        </motion.h1>
+      </div>
+    );
+  }
 
   return (
     <TooltipProvider>
       <div className="flex h-screen w-full bg-background text-foreground overflow-hidden font-sans selection:bg-[#00A3E0]/30 selection:text-white">
         
+        {/* Mobile Backdrop */}
+        {isMobileMenuOpen && (
+          <div 
+            className="fixed inset-0 bg-black/60 z-40 md:hidden backdrop-blur-sm"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+        )}
+
         {/* LEFT SIDEBAR - NAVIGATION */}
-        <aside className="w-[220px] flex-shrink-0 border-r border-border bg-card flex flex-col">
+        <aside className={`fixed md:relative inset-y-0 left-0 z-50 w-[220px] flex-shrink-0 border-r border-border bg-card flex flex-col shadow-[4px_0_24px_-10px_rgba(0,0,0,0.5)] md:shadow-none transition-transform duration-300 md:translate-x-0 ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
           {/* Logo / Header */}
-          <div className="h-[68px] flex items-center px-6 border-b border-border">
+          <div className="h-[68px] flex items-center justify-between px-6 border-b border-border">
             <div className="flex items-center gap-2.5">
               <div className="w-5 h-5 rounded-[4px] bg-[#facc15]"></div>
               <span className="font-bold tracking-[-0.02em] text-[15px] text-white">Uniandes IAStudio</span>
             </div>
+            {/* Close button for mobile */}
+            <button className="md:hidden text-muted-foreground hover:text-white" onClick={() => setIsMobileMenuOpen(false)}>
+              ✕
+            </button>
           </div>
 
           <ScrollArea className="h-full min-h-0 py-5">
@@ -491,6 +573,7 @@ export default function App() {
                   isActive={activeNav === item.id} 
                   onClick={() => {
                     setActiveNav(item.id);
+                    setIsMobileMenuOpen(false); // Close menu on navigation
                   }}
                 />
               ))}
@@ -504,11 +587,14 @@ export default function App() {
         </aside>
 
         {/* CENTER COLUMN - PLAYGROUND */}
-        <main className="flex-1 flex flex-col min-w-0 bg-background relative">
+        <main className="flex-1 flex flex-col min-w-0 bg-background relative overflow-hidden">
           {/* Topbar */}
-          <header className="h-[68px] flex flex-shrink-0 items-center justify-between px-6 border-b border-border bg-background">
-            <div className="text-[11px] font-mono text-[#71717a] uppercase tracking-[0.05em]">
-              CURSO_IASTUDIO / {activeNav.toUpperCase().replace('-', '_')}
+          <header className="h-[68px] flex flex-shrink-0 items-center justify-between px-4 md:px-6 border-b border-border bg-background">
+            <div className="flex items-center gap-3">
+              <Menu size={20} className="md:hidden text-muted-foreground cursor-pointer hover:text-white transition-colors" onClick={() => setIsMobileMenuOpen(true)} />
+              <div className="text-[10px] md:text-[11px] font-mono text-[#71717a] uppercase tracking-[0.05em] truncate max-w-[120px] md:max-w-none">
+                CURSO_IASTUDIO / {activeNav.toUpperCase().replace('-', '_')}
+              </div>
             </div>
             
             <div className="flex items-center gap-4">
@@ -524,7 +610,7 @@ export default function App() {
                   <TooltipContent>Documentación del módulo</TooltipContent>
                 </Tooltip>
                 <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_15px_var(--color-primary)]">
-                  <Rocket className="mr-1.5 w-4 h-4" /> Generar con IA
+                  <Rocket className="md:mr-1.5 w-4 h-4" /> <span className="hidden md:inline">Generar con IA</span>
                 </Button>
               </div>
               <div className="hidden md:flex gap-2 pl-4 border-l border-border">
